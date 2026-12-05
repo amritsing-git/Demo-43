@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f1">
+<title>Sugar Bites | Sweetness Delivered With Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;background:#fff8f3;color:#392630;overflow-x:hidden}
+:root{--pink:#e98da6;--light:#f9e5e8;--cream:#fff8f3;--dark:#432b38;--muted:#927c84}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.announcement{background:#432b38;color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.announcement span{color:#f5a8bd}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff9f4;position:sticky;top:0;z-index:100;border-bottom:1px solid #f1e3e1}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:55px;height:55px;border-radius:50%;background:#fff0eb;border:2px solid white;box-shadow:0 2px 12px #633d4c20;display:grid;place-items:center;text-align:center;overflow:hidden}
+.logo svg{width:48px;height:48px}
+.brand strong{font-family:'Playfair Display',serif;font-size:22px;display:block;color:#512f40}
+.brand small{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#a17c88}
+nav{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:600;color:#654b56}
+nav a:hover{color:#d36d89}
+.nav-btn{background:#432b38;color:white;padding:13px 20px;border-radius:30px}
+.menu-toggle{display:none;border:0;background:#f5e3e6;border-radius:50%;width:42px;height:42px;cursor:pointer}
+.menu-toggle span{display:block;width:18px;height:2px;background:#432b38;margin:5px auto}
+.hero{min-height:610px;padding:70px 9%;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:radial-gradient(circle at 78% 45%,#f7e1e3,#fff8f3 55%)}
+.eyebrow,.kicker{font-size:10px;font-weight:700;letter-spacing:2px;color:#b46a80}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-1px}
+h1{font-size:clamp(55px,6vw,82px);line-height:1.04;margin:23px 0;color:#482c3a}
+h1 em,h2 em{color:#d47791;font-weight:500}
+.hero-copy>p,.intro p,.story p,.order p{font-size:14px;line-height:1.9;color:#89747d;max-width:430px}
+.actions{display:flex;align-items:center;gap:23px;margin-top:30px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:18px;padding:15px 21px;border-radius:30px;font-size:11px;font-weight:700;transition:.2s}
+.button:hover{transform:translateY(-3px)}
+.dark-btn{background:#432b38;color:white}
+.pink-btn{background:#f1ccd5;color:#543442}
+.text-link{font-size:11px;font-weight:700;color:#985c70;border-bottom:1px solid #d9a8b5;padding-bottom:4px}
+.hero-note{display:flex;gap:12px;align-items:center;margin-top:48px}
+.hero-note .heart{font-size:32px;color:#d77d96}
+.hero-note b,.hero-note small{display:block}
+.hero-note b{font-family:'Playfair Display',serif;font-size:14px}
+.hero-note small{font-size:10px;color:#a28b93;margin-top:3px}
+.hero-visual{position:relative;max-width:480px;width:100%;margin:auto}
+.hero-photo{height:430px;border:9px solid white;border-radius:48% 48% 10px 10px;overflow:hidden;box-shadow:0 20px 50px #65394b20;transform:rotate(2deg)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;top:30px;left:-35px;width:100px;height:100px;background:#f3ccd5;border-radius:50%;display:grid;place-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:14px;transform:rotate(-10deg);color:#673d4d;box-shadow:0 5px 20px #60344920}
+.sticker b{font-size:17px}
+.floating{position:absolute;bottom:25px;right:-25px;background:white;padding:16px 19px;font-size:10px;line-height:1.7;color:#816b74;box-shadow:0 8px 25px #63394b20}
+.hero-bottom{position:absolute;bottom:18px;left:9%;font-size:8px;letter-spacing:2px;color:#b49ba4}
+.hero{position:relative}
+section{scroll-margin-top:85px}
+.section{padding:90px 9%}
+.intro{text-align:center;background:#f9e9e9}
+.intro h2,.heading h2,.story h2,.order h2{font-size:clamp(38px,4.5vw,56px);line-height:1.12;margin:16px 0}
+.intro p{margin:auto;max-width:570px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px}
+.heading h2{margin-bottom:0}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.product{min-width:0}
+.product-image{height:290px;position:relative;overflow:hidden;border-radius:5px;background:#f0e1dc}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product:hover img{transform:scale(1.06)}
+.product-label{position:absolute;bottom:14px;left:14px;background:#fff8f0ed;padding:8px 11px;font-size:8px;letter-spacing:1px;color:#805363}
+.product-info{display:flex;justify-content:space-between;padding:16px 2px}
+.product-info h3{font-family:'Playfair Display',serif;font-size:21px}
+.product-info p{font-size:11px;color:#927e84;margin-top:6px}
+.product-info span{font-size:24px;color:#d47e96}
+.menu-note{text-align:center;font-size:11px;color:#927e84;margin:30px 0 17px}
+.center{text-align:center}
+.quote{background:#482d3b;color:#fff4f0;text-align:center;padding:55px 15px;display:flex;justify-content:center;align-items:center;gap:30px}
+.quote p{font-family:'Playfair Display',serif;font-size:30px;line-height:1.4}
+.quote em{color:#f2b4c3}
+.quote span{color:#e9aabd;font-size:27px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.story-image{height:420px;position:relative}
+.story-image img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.image-caption{position:absolute;bottom:16px;left:16px;background:#fff8f0;padding:12px;font-family:'Playfair Display',serif;font-size:13px}
+.story-copy h2{margin:16px 0 22px}
+.story-copy p{margin-bottom:13px}
+.certification{display:flex;align-items:center;gap:12px;margin-top:25px;padding-top:20px;border-top:1px solid #eadbd7}
+.certification>span{width:30px;height:30px;border-radius:50%;background:#e9dfee;display:grid;place-items:center}
+.certification b,.certification small{display:block}
+.certification b{font-size:11px}
+.certification small{font-size:9px;color:#a08d93;margin-top:3px}
+.gallery{background:#f9e9e9}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:5px}
+.order{text-align:center;padding:85px 20px;background:radial-gradient(circle at 50% 10%,#f8dfe4,#fff5ed 70%)}
+.order h2{font-size:clamp(48px,6vw,68px)}
+.order p{margin:0 auto 25px}
+.order small{display:block;margin-top:25px;color:#a68b94;font-family:'Playfair Display',serif;font-style:italic}
+footer{background:#432b38;color:#fff3f0;padding:32px 9%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand .logo{width:45px;height:45px}
+.footer-brand b{font-family:'Playfair Display',serif;font-size:19px}
+.footer-brand small{display:block;font-size:8px;color:#d3aab6;letter-spacing:1px}
+footer p,footer>a{font-size:10px;color:#e4cbd1}
+footer>a{border-bottom:1px solid #b77d8d;padding-bottom:4px}
+.copyright{width:100%;font-size:9px;color:#c9aab4}
+@media(max-width:800px){
+.hero{padding:60px 7%;gap:4%}
+.hero-photo{height:350px}
+.section{padding:75px 7%}
+.product-image{height:230px}
+.story-image{height:370px}
+.gallery-grid img{height:170px}
+}
+@media(max-width:650px){
+header{height:73px;padding:0 5%}
+.logo{width:48px;height:48px}
+.brand strong{font-size:19px}
+.menu-toggle{display:block}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff9f4;padding:18px 7% 25px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 20px #482b3818}
+nav.open{display:flex}
+nav a{padding:14px 0;border-bottom:1px solid #f0e3df}
+nav .nav-btn{text-align:center;margin-top:12px;padding:14px}
+.hero{grid-template-columns:1fr;padding:50px 7% 65px;gap:42px}
+h1{font-size:64px}
+.hero-photo{height:340px}
+.sticker{left:-15px}
+.floating{right:-8px}
+.section{padding:65px 7%}
+.heading{align-items:flex-start;flex-direction:column}
+.heading h2,.intro h2,.story h2{font-size:42px}
+.products{grid-template-columns:1fr;gap:25px}
+.product-image{height:300px}
+.quote{gap:14px;padding:42px 10px}
+.quote p{font-size:24px}
+.story{grid-template-columns:1fr;gap:35px}
+.story-image{height:320px}
+.gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery-grid img{height:180px}
+.order{padding:70px 7%}
+.order h2{font-size:54px}
+footer{padding:28px 7%}
+footer p{width:100%;order:3}
+.copyright{order:4}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+Baked with love, packed with care <span>♡</span>
+</div>
+
+<header>
+<a class="brand" href="#home">
+<div class="logo">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" r="48" fill="#fff4ec"/>
+<circle cx="50" cy="50" r="43" fill="none" stroke="#b991b8" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="50" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#d66f88" font-family="Georgia">Sugar</text>
+<text x="50" y="54" text-anchor="middle" font-size="20" font-weight="bold" fill="#76517f" font-family="Georgia">Bites</text>
+<path d="M31 69 Q50 55 69 69" fill="none" stroke="#d98ba0" stroke-width="2"/>
+<path d="M50 62 C44 55 36 62 50 74 C64 62 56 55 50 62" fill="#e98da6"/>
+<path d="M50 11 L53 17 L50 23 L47 17Z" fill="#d66f88"/>
+</svg>
+</div>
+<span>
+<strong>Sugar Bites</strong>
+<small>Sweetness delivered with love</small>
+</span>
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+<span></span><span></span>
+</button>
+
+<nav id="mainNav">
+<a href="#home">Home</a>
+<a href="#menu">Our Treats</a>
+<a href="#story">Our Story</a>
+<a href="#gallery">Gallery</a>
+<a class="nav-btn" href="https://www.instagram.com/sugar_bites_19/" target="_blank">Order Now ↗</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow">✦ HOMEMADE • FRESH • DELICIOUS</div>
+<h1>A little bite<br>of <em>happiness.</em></h1>
+<p>Sweet treats made with love, just to make your day a little sweeter. Find your new favourite bite at Sugar Bites.</p>
+<div class="actions">
+<a class="button dark-btn" href="#menu">Explore Our Treats →</a>
+<a class="text-link" href="https://www.instagram.com/sugar_bites_19/" target="_blank">Visit Instagram ↗</a>
+</div>
+<div class="hero-note">
+<span class="heart">♡</span>
+<span><b>Made with love</b><small>Every single bite, every single time.</small></span>
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="hero-photo">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85" alt="Chocolate brownies">
+</div>
+<div class="sticker">baked<br><b>with love</b> ♡</div>
+<div class="floating">✦ A sweet little treat<br>for your happy moments</div>
+</div>
+
+<div class="hero-bottom">SWEET MOMENTS START HERE ✳</div>
+</section>
+
+<section class="intro section" >
+<div class="kicker">A LITTLE ABOUT US</div>
+<h2>Good days are made<br>of <em>good treats.</em></h2>
+<p>At Sugar Bites, we believe the best moments come with something sweet. From chocolatey brownies to freshly baked cookies, every treat is prepared with care and a whole lot of love.</p>
+</section>
+
+<section class="section" id="menu">
+<div class="heading">
+<div>
+<div class="kicker">MADE FOR YOUR CRAVINGS</div>
+<h2>Our sweet <em>favourites</em></h2>
+</div>
+<a class="text-link" href="https://www.instagram.com/sugar_bites_19/" target="_blank">See more on Instagram ↗</a>
+</div>
+
+<div class="products">
+<article class="product">
+<div class="product-image">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85" alt="Brownie bites">
+<span class="product-label">CHOCOLATE LOVE</span>
+</div>
+<div class="product-info">
+<div><h3>Brownie Bites</h3><p>Rich, chocolatey little squares of joy.</p></div>
+<span>♡</span>
+</div>
+</article>
+
+<article class="product">
+<div class="product-image">
+<img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=85" alt="Fresh cookies">
+<span class="product-label">FRESHLY BAKED</span>
+</div>
+<div class="product-info">
+<div><h3>Cookies</h3><p>A crisp outside, a lovely soft centre.</p></div>
+<span>♡</span>
+</div>
+</article>
+
+<article class="product">
+<div class="product-image">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85" alt="Chocolate cake">
+<span class="product-label">MADE TO CELEBRATE</span>
+</div>
+<div class="product-info">
+<div><h3>Custom Treats</h3><p>Something special for your special days.</p></div>
+<span>♡</span>
+</div>
+</article>
+</div>
+
+<p class="menu-note">Want to know what's available today? Send us a message on Instagram.</p>
+<div class="center">
+<a class="button pink-btn" href="https://www.instagram.com/sugar_bites_19/" target="_blank">Ask About Today's Menu ↗</a>
+</div>
+</section>
+
+<section class="quote">
+<span>✿</span>
+<p>Made with care.<br><em>Remembered with a smile.</em></p>
+<span>✿</span>
+</section>
+
+<section class="story section" id="story">
+<div class="story-image">
+<img src="https://images.unsplash.com/photo-1556911073-52527ac437f5?auto=format&fit=crop&w=1000&q=85" alt="Baking workspace">
+<span class="image-caption">A passion turned into something sweet ♡</span>
+</div>
+<div class="story-copy">
+<div class="kicker">THE STORY BEHIND THE BITES</div>
+<h2>Small beginnings,<br><em>big sweet dreams.</em></h2>
+<p>Sugar Bites started with a love for baking and a dream to share that happiness with others. We're a small, growing business, and every order means the world to us.</p>
+<p>Thank you for being part of our sweet little journey!</p>
+<a class="text-link" href="https://www.instagram.com/sugar_bites_19/" target="_blank">Get to know us on Instagram ↗</a>
+<div class="certification">
+<span>✓</span>
+<div><b>FSSAI Certified</b><small>As shared on our Instagram profile</small></div>
+</div>
+</div>
+</section>
+
+<section class="gallery section" id="gallery">
+<div class="heading">
+<div>
+<div class="kicker">A FEW SWEET SIGHTS</div>
+<h2>Fresh from our <em>kitchen</em></h2>
+</div>
+<a class="text-link" href="https://www.instagram.com/sugar_bites_19/" target="_blank">@sugar_bites_19 ↗</a>
+</div>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85" alt="Cupcakes">
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=85" alt="Cookies">
+<img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85" alt="Brownies">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Cake">
+</div>
+</section>
+
+<section class="order">
+<div class="kicker">YOUR NEXT HAPPY BITE IS WAITING</div>
+<h2>Craving something<br><em>sweet?</em></h2>
+<p>Have a question or want to place an order? We'd love to hear from you!</p>
+<a class="button dark-btn" href="https://www.instagram.com/sugar_bites_19/" target="_blank">Let's Chat on Instagram ↗</a>
+<small>Sweetness delivered with love ♡</small>
+</section>
+
+</main>
+
+<footer>
+<a class="footer-brand" href="#home">
+<div class="logo">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" r="48" fill="#fff4ec"/>
+<text x="50" y="39" text-anchor="middle" font-size="18" font-weight="bold" fill="#d66f88" font-family="Georgia">Sugar</text>
+<text x="50" y="59" text-anchor="middle" font-size="20" font-weight="bold" fill="#76517f" font-family="Georgia">Bites</text>
+<path d="M50 65 C43 57 36 65 50 77 C64 65 57 57 50 65" fill="#e98da6"/>
+</svg>
+</div>
+<span><b>Sugar Bites</b><small>Sweetness delivered with love</small></span>
+</a>
+<p>Little treats. Lots of love. ♡</p>
+<a href="https://www.instagram.com/sugar_bites_19/" target="_blank">Instagram ↗</a>
+<small class="copyright">© <span id="year"></span> Sugar Bites. Made with love.</small>
+</footer>
+
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+
+menuToggle.addEventListener("click",()=>{
+  const open=mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+
+mainNav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+  });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
